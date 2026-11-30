@@ -908,6 +908,23 @@ body[data-mode="kunden"] .kg-ft .kg-add:hover{background:var(--btn-h)}
 .hdr-act .hdr-last{order:9;flex:0 0 100%;min-height:28px}
 @media (max-width:900px){.hdr-act .hdr-last{text-align:left;padding-left:.1rem}}
 .hdr-act .hdr-last[data-kind="err"],.hdr-act .hdr-last[data-kind="offline"]{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Reiter iSFP: Checkliste für die geförderte Beratung ===== */
+#isfpbox .isfp-s{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;background:rgba(124,176,40,.13);border-radius:20px;padding:1.1rem 1.2rem 1.2rem}
+#isfpbox .awgrid label{display:flex;flex-direction:column;justify-content:flex-end}
+#isfpbox .awgrid input,#isfpbox .awgrid select,#isfpbox textarea{width:100%;background-color:var(--surface)}
+#isfpbox .isfp-s>h4{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 .2rem;font-size:1.1rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#isfpbox .isfp-n{font-size:.82rem;font-weight:700;color:var(--muted);white-space:nowrap}
+#isfpbox .isfp-c{display:flex;flex-direction:row;align-items:flex-start;gap:.75rem;min-height:2.75rem;padding:.65rem .8rem;background:var(--surface);border-radius:10px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+#isfpbox .isfp-c input{flex:none;width:1.4rem;height:1.4rem;min-height:0;margin:.05rem 0 0;padding:0;accent-color:#7CB028;box-shadow:none}
+#isfpbox .isfp-c small{display:block;margin-top:.15rem;font-size:.83rem;font-weight:500;color:var(--muted)}
+#isfp_wegbox{display:grid;gap:.55rem}#isfp_wegbox[hidden]{display:none}
+#isfpbox .isfp-warn{padding:.7rem 1rem;border-radius:10px;background:rgba(201,138,0,.16);color:var(--ink);font-size:.9rem;font-weight:600}
+#isfpbox .isfp-warn[hidden]{display:none}
+#isfpbox .isfp-warn p,#isfpbox .isfp-info p{margin:.2rem 0}
+#isfpbox .isfp-info{padding:.8rem 1rem;border-radius:10px;background:var(--surface);color:var(--ink);font-size:.9rem}
+#isfpbox .isfp-info ul{margin:.4rem 0 0;padding-left:1.1rem}
+#isfpbox .isfp-q ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem}
 </style>
 </head><body>
 <header class="top"><div>
@@ -1616,6 +1633,20 @@ body[data-mode="kunden"] .kg-ft .kg-add:hover{background:var(--btn-h)}
     <span class="hint">Preissteigerung und Wartung sind Annahmen für die Gesamtkosten über 20 Jahre. Mit dem Kunden abstimmen.</span>
     <span class="hint">Amortisation in den Karten mit heutigen Preisen. Investitionen für PV, Speicher und Solarthermie erscheinen, wenn die Anlage als geplant eingetragen ist. Sie werden getrennt von der Wärmepumpe amortisiert.</span>
   </details>
+  <fieldset id="isfpbox" data-tab="isfp"><legend>iSFP: konform beim Kunden</legend>
+<p class="hint">Nur für Kunden mit geförderter Energieberatung (EBW) und iSFP. Alle Angaben werden beim Kunden gespeichert und mit abgeglichen.</p>
+<div id="isfp_status" class="awres offen" role="status"></div>
+<section class="isfp-s"><h4><span>1 · Vor dem Auftrag</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="isfp_antrag">Antrag beim BAFA gestellt am<input id="isfp_antrag" type="date"></label><label for="isfp_vertrag">Beratungsvertrag geschlossen am<input id="isfp_vertrag" type="date"></label><label for="isfp_bed">Vertrag gilt nur mit Förderzusage (aufschiebende oder auflösende Bedingung)<select id="isfp_bed"><option value="">–</option><option>ja</option><option>nein</option></select></label><label for="isfp_letzte">Letzte geförderte Beratung für dieses Gebäude, falls es eine gab<input id="isfp_letzte" type="date"></label><label for="isfp_eigneu">Seitdem neuer Eigentümer?<select id="isfp_eigneu"><option value="">–</option><option>ja</option><option>nein</option></select></label></div><div id="isfp_w1" class="isfp-warn" role="alert" hidden></div><label class="isfp-c"><input type="checkbox" id="isfp_c_berecht"><span>Antragsberechtigung geklärt<small>Eigentümer, WEG, Nießbrauch. Mieter und Pächter nur mit schriftlicher Erlaubnis des Eigentümers.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_bauantrag"><span>Bauantrag oder Bauanzeige liegt bei Antragstellung mindestens 10 Jahre zurück</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_zweck"><span>Wünsche, Budget und Erwartungen geklärt, der iSFP ist die passende Beratung</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_umfang"><span>Leistungsumfang schriftlich festgehalten</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_fachplaner"><span>Vor Auftragsvergabe auf nötige Fachplaner und Zusatzleistungen hingewiesen<small>z. B. Heizlast, Lüftungskonzept, Wärmebrückenkonzept.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_zahlung"><span>Erklärt: Kunde zahlt die Rechnung voll, das BAFA zahlt den Zuschuss an ihn aus<small>50 % des förderfähigen Honorars, höchstens 650 € bei 1 bis 2 Wohneinheiten, 850 € ab 3. WEG einmalig bis 250 € zusätzlich für die Erläuterung in der Eigentümerversammlung.</small></span></label></section>
+<section class="isfp-s"><h4><span>2 · Unterlagen vom Kunden</span><span class="isfp-n"></span></h4><label class="isfp-c"><input type="checkbox" id="isfp_c_u_bau"><span>Bauunterlagen</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_u_beschr"><span>Baubeschreibung</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_u_schorn"><span>Schornsteinfegerprotokolle</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_u_abr"><span>Energieabrechnungen der letzten 3 Jahre<small>Fehlen sie, wird mit dem typischen Verbrauch gerechnet.</small></span></label></section>
+<section class="isfp-s"><h4><span>3 · Gespräch beim Kunden</span><span class="isfp-n"></span></h4><label class="isfp-c"><input type="checkbox" id="isfp_c_g_ziele"><span>Ziele außerhalb der Energie und mögliche Hemmnisse erfragt<small>Umbau, Komfort, Gestaltung.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_g_anlass"><span>Anstehende Instandhaltung, Nutzungsdauern und Lebensereignisse erfragt</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_g_ziel"><span>Ziel erklärt: bestmögliche Sanierung zum klimaneutralen Gebäude</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_g_zeit"><span>Je Schritt Jahr, Zeitraum oder Auslöser besprochen und Reihenfolge begründet</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_g_neutral"><span>Neutral beraten, die Entscheidung bleibt beim Kunden</span></label></section>
+<section class="isfp-s"><h4><span>4 · Datenaufnahme vor Ort</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="isfp_begehung">Begehung am (Pflicht)<input id="isfp_begehung" type="date"></label><label for="isfp_denkmal">Denkmal oder besonders erhaltenswerte Bausubstanz?<select id="isfp_denkmal"><option value="">–</option><option>nein</option><option>Denkmal</option><option>besonders erhaltenswerte Bausubstanz</option><option>noch zu klären</option></select></label><label for="isfp_weg">Wohnungseigentümergemeinschaft (WEG)?<select id="isfp_weg"><option value="">–</option><option>nein</option><option>ja</option></select></label></div><label class="isfp-c"><input type="checkbox" id="isfp_c_d_fronten"><span>Fotos aller Gebäudefronten</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_d_details"><span>Fotos von Baudetails und Anlagentechnik</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_d_huelle"><span>Hülle und Anlagentechnik vollständig erfasst<small>Schichtaufbauten und U-Werte müssen zusammenpassen. Erfassen im Bereich Gebäudeerfassung.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_d_hohl"><span>Hohlräume zum Verfüllen und geringinvestive Maßnahmen geprüft</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_d_nutz"><span>Nutzungsverhalten erfragt</span></label><label for="isfp_nutzung">Nutzungsverhalten<textarea id="isfp_nutzung" rows="3" placeholder="Raumtemperatur, Anwesenheit, Raumnutzung, Warmwasser, Lüften"></textarea></label><label class="isfp-c"><input type="checkbox" id="isfp_c_d_maengel"><span>Auf Mängel ohne Energiebezug hingewiesen<small>Ursachensuche, Schadensgutachten und Reparaturplanung gehören nicht zum iSFP. Mögliche Zusatzkosten ansprechen.</small></span></label><label for="isfp_maengel">Festgestellte Mängel und Hinweise an den Kunden<textarea id="isfp_maengel" rows="3" placeholder=""></textarea></label><div id="isfp_wegbox" hidden><label class="isfp-c"><input type="checkbox" id="isfp_c_w_stimmung"><span>WEG: Einstellung der Eigentümer vorab abgefragt</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_w_kosten"><span>WEG: Kosten vorab mit den Beteiligten abgestimmt</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_w_versammlung"><span>WEG: Erläuterung in der Eigentümerversammlung eingeplant</span></label></div></section>
+<section class="isfp-s"><h4><span>5 · Kommunale Wärmeplanung (Pflichtangabe im Bericht)</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="isfp_netz">Wärmenetz vor Ort<select id="isfp_netz"><option value="">–</option><option>vorhanden</option><option>nicht vorhanden</option><option>unbekannt</option></select></label><label for="isfp_kwp">Kommunaler Wärmeplan<select id="isfp_kwp"><option value="">–</option><option>liegt vor</option><option>in Arbeit</option><option>liegt nicht vor</option><option>unbekannt</option></select></label></div><label for="isfp_kwptxt">Was folgt daraus für die Heizung dieses Gebäudes?<textarea id="isfp_kwptxt" rows="3" placeholder="Mit Quelle und Datum. Fehlen belastbare Daten, genau das festhalten."></textarea></label><label class="isfp-c"><input type="checkbox" id="isfp_c_k_info"><span>Erklärt: Die Wärmeplanung kann Heizsystem, Netzanschluss und Übergangslösung beeinflussen und sich noch ändern</span></label></section>
+<section class="isfp-s"><h4><span>6 · Maßnahmen abstimmen</span><span class="isfp-n"></span></h4><label class="isfp-c"><input type="checkbox" id="isfp_c_m_termin"><span>Maßnahmenpakete und Zielvariante mit dem Kunden abgestimmt</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_m_best"><span>Bestmöglich-Prinzip geprüft, jede Abweichung begründet</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_m_lockin"><span>Lock-in-Effekte und Schnittstellen geprüft<small>z. B. Dachüberstand passend zur späteren Fassadendämmung.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_m_luft"><span>Luftdichtheit angesprochen<small>Das Konzept muss vor dem ersten Sanierungsschritt vorliegen. Die Planung gehört nicht zum iSFP.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_m_lueft"><span>Lüftungskonzept angesprochen: gesondert zu beauftragen</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_m_wb"><span>Wärmebrücken beachtet<small>Ist ein besserer Zuschlag angesetzt: auf den Nachweis für die BEG hinweisen.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_m_sommer"><span>Sommerlichen Wärmeschutz angesprochen</span></label><label for="isfp_abw">Begründungen für „Allgemeine Informationen und Vorbemerkungen“<textarea id="isfp_abw" rows="3" placeholder="Kein BEG-förderfähiger Vorschlag möglich, keine erneuerbare Heizung, Abweichung vom GModG oder von BEG-Vorgaben"></textarea></label></section>
+<section class="isfp-s"><h4><span>7 · Bericht fertigstellen (Büro)</span><span class="isfp-n"></span></h4><label class="isfp-c"><input type="checkbox" id="isfp_c_b_din"><span>Energiebilanz nach DIN V 18599:2018-09</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_app"><span>iSFP-Druckapplikation 2.7.x verwendet<small>Pflicht ab 01.12.2026.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_text"><span>Texte passen zum Gebäude und sind für Laien verständlich, Softwarebausteine angepasst</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_neutral"><span>Keine Anbieter, Produkte oder Hersteller genannt, auch nicht als Beispiel</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_foto"><span>Eigene Gebäudefotos an den vorgesehenen Stellen</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_kosten"><span>Je Paket: Investition, Sowieso-Kosten, Förderung, Energiekosten vorher und nachher</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_wpb"><span>Status Worst Performing Building geprüft</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_plaus"><span>Plausibilität selbst geprüft, blaue Markierungen im Datenblatt geklärt<small>Die Druckapplikation prüft den Inhalt nicht.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_b_error"><span>Keine Error- oder Warn-Meldungen mehr</span></label></section>
+<section class="isfp-s"><h4><span>8 · Übergabe und Abschlussgespräch</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="isfp_uebergabe">Übergeben und erläutert am<input id="isfp_uebergabe" type="date"></label><label for="isfp_art">Erläuterung<select id="isfp_art"><option value="">–</option><option>persönlich</option><option>telefonisch, Kunde hat zugestimmt</option></select></label></div><label class="isfp-c"><input type="checkbox" id="isfp_c_a_docs"><span>„Mein Sanierungsfahrplan“ und „Umsetzungshilfe“ übergeben</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_a_qs"><span>Datenblatt zur Qualitätssicherung übergeben<small>Wird bei einer BAFA-Stichprobe gebraucht.</small></span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_a_pakete"><span>Pakete, Reihenfolge, Gründe, Kosten und Förderung erklärt</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_a_next"><span>Nächste Schritte zum ersten Paket besprochen</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_a_grenze"><span>Erklärt: Der iSFP ersetzt weder Ausführungsplanung noch Handwerkerleistung</span></label><div class="isfp-info"><strong>So erklärst du den iSFP-Bonus</strong><ul><li>5 Prozentpunkte zusätzlich, nicht für den Heizungstausch.</li><li>Maßnahme aus einem über die EBW geförderten iSFP, Umsetzung innerhalb von 15 Jahren.</li><li>Bei 1 Wohneinheit mindestens 30.000 € brutto förderfähig je Antrag. Der Bonus gilt nur für den Betrag darüber. Beispiel: 40.000 € ergeben den Bonus auf 10.000 €.</li><li>Bei mehreren Wohneinheiten liegt die Schwelle höher: 30.000 € plus 15.000 € je 2. bis 6. Einheit, plus 8.000 € je weitere.</li><li>Förderbedingungen vor der Umsetzung neu prüfen.</li></ul></div><label class="isfp-c"><input type="checkbox" id="isfp_c_a_bonus"><span>iSFP-Bonus so erklärt</span></label></section>
+<section class="isfp-s"><h4><span>9 · Fristen und Abschluss</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="isfp_bescheid">Zuwendungsbescheid vom<input id="isfp_bescheid" type="date"></label><label for="isfp_bwz">Ende Bewilligungszeitraum laut Bescheid<input id="isfp_bwz" type="date"></label><label for="isfp_vnfrist">Frist Verwendungsnachweis laut Bescheid oder Verlängerung<input id="isfp_vnfrist" type="date"></label><label for="isfp_vn">Verwendungsnachweis eingereicht am<input id="isfp_vn" type="date"></label></div><div id="isfp_fristen" class="isfp-info" role="status"></div><label class="isfp-c"><input type="checkbox" id="isfp_c_f_rechnung"><span>Rechnung und Zahlungsnachweis in der Akte</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_f_erkl"><span>Erklärung nach Durchführung unterschrieben (nur du als Beratungsunternehmen)</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_f_akte"><span>Förderunterlagen abgelegt<small>Mindestens 5 Jahre aufbewahren, Auskünfte bis zu 10 Jahre.</small></span></label></section>
+<details class="isfp-q"><summary>Stand und Quellen</summary><p class="hint">Stand 30.11.2026. Arbeitshilfe, kein Ersatz für Handbuch, Richtlinie und deinen Bescheid. Die EBW-Richtlinie ist bis 31.12.2026 befristet.</p><ul><li><a href="https://www.gebaeudeforum.de/realisieren/isfp/handbuch/" target="_blank" rel="noopener">iSFP-Handbuch, Gebäudeforum</a></li><li><a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html" target="_blank" rel="noopener">BAFA, Energieberatung für Wohngebäude</a></li><li><a href="https://bundesanzeiger.de/pub/publication/Kq8fMEOrmswuiTF1pDc/content/Kq8fMEOrmswuiTF1pDc/BAnz%20AT%2021.06.2023%20B1.pdf?inline=" target="_blank" rel="noopener">EBW-Richtlinie vom 31.05.2023</a></li><li><a href="https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_merkblatt_allgemein_antragstellung_neu.pdf?__blob=publicationFile" target="_blank" rel="noopener">BAFA, Merkblatt Antragstellung BEG (iSFP-Bonus)</a></li></ul></details>
+  </fieldset>
   <div class="ctab-nav" id="ctab_nav"><button type="button" id="ctab_prev" class="ghost">Zurück</button><button type="button" id="ctab_next">Weiter</button></div>
 </form>
 
@@ -4556,7 +4587,7 @@ function initKunden(backendP){
   function erfInfo(){erfWerteUpd();var el=$('kd_erfs');if(!el||!window.ERF) return;var n=ERF.openCount();el.textContent=(n==null)?'':(n>0?'Gebäudeerfassung: '+n+' Angaben fehlen noch.':'Gebäudeerfassung: alle Pflichtangaben vorhanden.')}
   function erfSet(d){if(!window.ERF) return;if(d) ERF.setData(d);else ERF.reset();erfInfo()}
   function fields(){
-    var out=[],els=document.querySelectorAll('form input,form select,form textarea[id^="mfh_"],form textarea[id^="vb"]');
+    var out=[],els=document.querySelectorAll('form input,form select,form textarea[id^="mfh_"],form textarea[id^="vb"],form textarea[id^="isfp_"]');
     for(var i=0;i<els.length;i++){var e=els[i];if(e.id&&e.id.indexOf('kd_')!==0&&e.id.indexOf('ph_')!==0&&e.type!=='file') out.push(e)}
     return out;
   }
@@ -4577,6 +4608,7 @@ function initKunden(backendP){
     });
     pendSync(true);syncDm();syncDmD();syncKD();syncSolar();
     syncWw();render();awDrawSan();awRender();if(typeof mfhDraw==='function') mfhDraw();
+    isfpRender();
     vbRender(); // Verbrauchsausweis: Prüfstand auch nach Laden oder Zurücksetzen aktualisieren
   }
   function fmtDate(iso){try{return new Date(iso).toLocaleDateString('de-DE')}catch(e){return ''}}
@@ -5035,7 +5067,7 @@ function initKunden(backendP){
     var T=$('cmp_diff'),sel=cmpSel.filter(function(id){return docs[id]&&docs[id].form});
     if(sel.length<2){T.innerHTML='';return}
     var forms=sel.map(function(id){return Object.assign({},DEF0,docs[id].form)});
-    var keys=Object.keys(DEF0).filter(function(k){return !/^(touched|geo|dform_h)$|^(kd_|aw_|ph_)/.test(k)&&$(k)});
+    var keys=Object.keys(DEF0).filter(function(k){return !/^(touched|geo|dform_h)$|^(kd_|aw_|ph_|isfp_)/.test(k)&&$(k)});
     var lab={},cnt={};keys.forEach(function(k){lab[k]=cmpLab(k);cnt[lab[k]]=(cnt[lab[k]]||0)+1});
     var rows=keys.filter(function(k){var a=forms[0][k];return forms.some(function(f){return String(f[k]==null?'':f[k])!==String(a==null?'':a)})});
     var h='<thead><tr><th scope="col">Eingabe</th>';
@@ -5517,7 +5549,7 @@ function rcls(k,eA){
 function collectInputs(){
   var out=[],fs=document.querySelectorAll('form fieldset');
   for(var i=0;i<fs.length;i++){
-    var f=fs[i];if(f.id==='kd'||f.id==='awbox') continue;
+    var f=fs[i];if(f.id==='kd'||f.id==='awbox'||f.id==='isfpbox') continue; // iSFP-Checkliste gehört nicht in den Bericht
     var lg=f.querySelector('legend'),rows=[],ls=f.querySelectorAll('label'),curBt=null,fh=lg?lg.textContent:'';
     for(var j=0;j<ls.length;j++){
       var l=ls[j],c=l.querySelector('select,input');if(!c||l.closest('[hidden]')) continue;
@@ -5826,7 +5858,7 @@ function initReport(){
 }
 
 // Vor-Ort-Check in Tabs: jeder Bereich ist ein Tab, die Reihenfolge folgt dem Ablauf beim Kunden (Kunde zuerst)
-var TABS_C=[['kunde','Kunde'],['objekt','Objekt'],['huelle','Gebäudehülle'],['heizung','Heizung'],['solar','Solar'],['verbrauch','Verbrauch'],['ergebnis','Ist-Auswertung']];
+var TABS_C=[['kunde','Kunde'],['objekt','Objekt'],['huelle','Gebäudehülle'],['heizung','Heizung'],['solar','Solar'],['verbrauch','Verbrauch'],['ergebnis','Ist-Auswertung'],['isfp','iSFP']];
 var TABS_F=[['kunde','Kunde'],['heizkosten','Heizkosten gegen Strom'],['fsatz','Förderrechner'],['wp','Wärmepumpe'],['foerder','Varianten und Förderung'],['ergebnis','Auswertung']];
 var TABS_M=[['kunde','Kunde'],['m1','Rahmen'],['m2','Wohnungen'],['m3','Hülle'],['m4','Strom, Warmwasser'],['m5','Aufstellung'],['m6','Förderung'],['m7','Absprachen'],['m8','Fotos']];
 var TABS=TABS_C;
@@ -6238,6 +6270,60 @@ function initMfh(){
   });
   mfhDraw();
 }
+// iSFP: Fortschritt, Prüfung der Antragsdaten und Förderfristen. Die Felder (isfp_*) hängen wie alle Formularfelder am Kunden.
+function isfpIso(d){var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function isfpDe(iso){var a=String(iso).split('-');return a[2]+'.'+a[1]+'.'+a[0]}
+// Monate addieren; gibt es den Tag im Zielmonat nicht, gilt der Monatsletzte
+function isfpPlus(iso,m){var a=String(iso).split('-'),y=+a[0],mo=+a[1]-1+m,t=+a[2],last=new Date(y,mo+1,0).getDate();return isfpIso(new Date(y,mo,Math.min(t,last)))}
+function isfpDays(von,bis){var f=function(x){var a=x.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2])};return Math.round((f(bis)-f(von))/864e5)}
+function isfpCheck(v,heute){
+  var w=[],ant=v.antrag,ver=v.vertrag;
+  if(ver&&v.bed!=='ja'){
+    if(!ant) w.push('Vertrag ohne eingetragenen Antrag: Ohne Förderbedingung darf der Vertrag erst nach dem Antrag geschlossen werden.');
+    else if(ver<ant) w.push('Vertrag vor dem Antrag und ohne Förderbedingung: Das gilt als Vorhabenbeginn. Förderfähigkeit prüfen.');
+    else if(ver===ant) w.push('Vertrag und Antrag am selben Tag: Der Antrag muss zuerst beim BAFA eingegangen sein.');
+  }
+  if(v.letzte&&v.eigneu!=='ja'){
+    var ab=isfpPlus(v.letzte,48);
+    if((ant||heute)<ab) w.push('Letzte geförderte Beratung liegt noch keine 4 Jahre zurück (frühestens ab '+isfpDe(ab)+', außer bei neuem Eigentümer).');
+  }
+  if(ant&&ant>'2026-12-31') w.push('Antrag nach dem 31.12.2026: Die hier hinterlegte Richtlinie war bis dahin befristet. Neuen Stand prüfen.');
+  else if(!ant&&heute>'2026-12-31') w.push('Die EBW-Richtlinie war bis 31.12.2026 befristet. Vor einem neuen Antrag den aktuellen Stand prüfen.');
+  return w;
+}
+function isfpFristen(v,heute){
+  var out=[],late=false;
+  var bwz=v.bwz||(v.bescheid?isfpPlus(v.bescheid,9):''),vnf=v.vnfrist||(bwz?isfpPlus(bwz,6):'');
+  if(!bwz&&!vnf) return {txt:['Datum des Zuwendungsbescheids eintragen, dann erscheinen die Fristen.'],late:false};
+  if(bwz) out.push('Beratung abschließen bis '+isfpDe(bwz)+(v.bwz?' (laut Bescheid).':' (Richtwert: Bescheid plus 9 Monate).'));
+  if(vnf){
+    var t='Verwendungsnachweis bis '+isfpDe(vnf)+(v.vnfrist?' (eingetragene Frist).':' (Richtwert: Bewilligungszeitraum plus 6 Monate).');
+    if(v.vn){if(v.vn>vnf){t+=' Eingereicht am '+isfpDe(v.vn)+', nach der Frist.';late=true}else t+=' Eingereicht am '+isfpDe(v.vn)+'.'}
+    else{var n=isfpDays(heute,vnf);if(n<0){t+=' Frist abgelaufen. Der Bescheid wird dann unwirksam.';late=true}else{t+=' Noch '+n+(n===1?' Tag.':' Tage.');if(n<=60) late=true}}
+    out.push(t);
+  }
+  out.push('Maßgeblich ist dein Bescheid. Die Nachweisfrist lässt sich einmal um 6 Monate verlängern, nur vor Ablauf.');
+  return {txt:out,late:late};
+}
+function isfpRender(){
+  var box=$('isfpbox');if(!box) return;
+  var v={};['antrag','vertrag','bed','letzte','eigneu','weg','bescheid','bwz','vnfrist','vn'].forEach(function(k){v[k]=$('isfp_'+k).value});
+  $('isfp_wegbox').hidden=(v.weg!=='ja');
+  var heute=isfpIso(new Date()),total=0,done=0;
+  Array.prototype.forEach.call(box.querySelectorAll('.isfp-s'),function(s){
+    var cs=Array.prototype.filter.call(s.querySelectorAll('input[type="checkbox"]'),function(x){return !x.closest('[hidden]')});
+    var d=cs.filter(function(x){return x.checked}).length;total+=cs.length;done+=d;
+    s.querySelector('.isfp-n').textContent=d+' von '+cs.length;
+  });
+  var p=function(a){return a.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')};
+  var w=isfpCheck(v,heute),f=isfpFristen(v,heute),w1=$('isfp_w1'),fb=$('isfp_fristen');
+  w1.hidden=!w.length;w1.innerHTML=p(w);
+  fb.innerHTML=p(f.txt);fb.className=f.late?'isfp-warn':'isfp-info';
+  var st=$('isfp_status'),hin=w.length+(f.late?1:0),offen=total-done;
+  st.className='awres '+(hin?'bed':(offen?'offen':'wahl'));
+  st.innerHTML='<b>'+(offen?offen+' von '+total+' Punkten offen':'Alle '+total+' Punkte abgehakt')+'</b>'+(hin?'<p>Bitte prüfen: Hinweise bei '+[w.length?'1 · Vor dem Auftrag':'',f.late?'9 · Fristen':''].filter(Boolean).join(' und ')+'.</p>':'');
+}
+function initIsfp(){var b=$('isfpbox');if(!b) return;b.addEventListener('input',isfpRender);b.addEventListener('change',isfpRender);isfpRender()}
 function initHome(){
   var h=(location.hash||'').replace('#','');
   setMode(h==='check'||h==='folgen'||h==='erfassung'||h==='ausweis'||h==='mfh'||h==='kunden'||h==='verbrauch'?h:'home',true);
@@ -6255,7 +6341,7 @@ function initHome(){
   vbSetTab(vbTab,true);
   $('go_mfh').addEventListener('click',function(){setMode('mfh')});
   $('go_kd').addEventListener('click',function(){setMode('kunden')});
-  initAw();initMfh();
+  initAw();initMfh();initIsfp();
   $('hdr_home').addEventListener('click',function(){setMode('home')});
 }
 function init(){
@@ -6360,7 +6446,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   })();
 
   (function(){
-    var BUILD='2026-11-18 08:40',o=document.getElementById('offstate');window.__BUILD=BUILD;if(!o) return;
+    var BUILD='2026-11-30 09:25',o=document.getElementById('offstate');window.__BUILD=BUILD;if(!o) return;
     var el=document.createElement('p');el.className='offstate';el.id='verstate';o.parentNode.insertBefore(el,o.nextSibling);
     var st='ok',txt='',busy=false;
     function fmt(b){var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(b);if(!m) return b;var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));

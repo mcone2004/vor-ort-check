@@ -52,8 +52,9 @@
     if(i.kg300>0&&!(i.kg400>0)) r.hinweise.push('KG 300 und KG 400 müssen beide befüllt sein.');
     if(i.bpi>0&&(i.bpi<10||i.bpi>999)) r.hinweise.push('Baupreisindex prüfen, Format zum Beispiel 141,7.');
     if(wfl>0){
-      if(i.eH+i.wH*i.jazH>wfl*120) r.hinweise.push('Endenergiebedarf Heizung unplausibel hoch.');
-      if(i.eW+i.wW*i.jazW>wfl*62.5) r.hinweise.push('Endenergiebedarf Warmwasser unplausibel hoch.');
+      var qH=(i.eH+i.wH*i.jazH)/wfl,qW=(i.eW+i.wW*i.jazW)/wfl,rd=function(x){return String(Math.round(x)).replace('.',',')};
+      if(qH>120) r.hinweise.push('Heizung: '+rd(qH)+' kWh Wärme je m² Wohnfläche ist unplausibel hoch (üblich 30 bis 60). Strom direkt und Wärmepumpe nicht doppelt eintragen, bei Klimasplit nur Wärmepumpe.');
+      if(qW>62.5) r.hinweise.push('Warmwasser: '+rd(qW)+' kWh Wärme je m² Wohnfläche ist unplausibel hoch (üblich 10 bis 25). Strom direkt und Wärmepumpe nicht doppelt eintragen.');
     }
     if(r.fehler.length||!pi) return r;
     var iH=i.eH/nrf,iW=i.eW/nrf,jH=i.wH/nrf,jW=i.wW/nrf;

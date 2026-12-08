@@ -329,6 +329,10 @@ body:not([data-mode="isfp"]):not([data-all]) #isfpbox{display:none}
 body[data-mode="isfp"] form>*:not(#kd):not(#isfpbox),body[data-mode="isfp"] #res,body[data-mode="isfp"] #bar,body[data-mode="isfp"] #kd_snap,body[data-mode="isfp"] #kd_erf,body[data-mode="isfp"] #kd_copy,body[data-mode="isfp"] #kd_addobj,body[data-mode="isfp"] #kd_cmp{display:none!important}
 body[data-mode="isfp"] .wrap{grid-template-columns:minmax(0,1fr)!important}
 body[data-mode="isfp"] #kd .kd-rg,body[data-mode="isfp"] #kd .geo-line,body[data-mode="isfp"] #kd .ph-box,body[data-mode="isfp"] #kd label[for="kd_note"]{display:none}
+body:not([data-mode="kfw"]):not([data-all]) #kfwbox{display:none}
+body[data-mode="kfw"] form>*:not(#kd):not(#kfwbox),body[data-mode="kfw"] #res,body[data-mode="kfw"] #bar,body[data-mode="kfw"] #kd_snap,body[data-mode="kfw"] #kd_erf,body[data-mode="kfw"] #kd_copy,body[data-mode="kfw"] #kd_addobj,body[data-mode="kfw"] #kd_cmp{display:none!important}
+body[data-mode="kfw"] .wrap{grid-template-columns:minmax(0,1fr)!important}
+body[data-mode="kfw"] #kd .kd-rg,body[data-mode="kfw"] #kd .geo-line,body[data-mode="kfw"] #kd .ph-box,body[data-mode="kfw"] #kd label[for="kd_note"]{display:none}
 body:not([data-mode="mfh"]) #mfhbox{display:none}
 body:not([data-mode="verbrauch"]) #vbbox{display:none}
 body[data-mode="verbrauch"] form>*:not(#kd):not(#vbbox),body[data-mode="verbrauch"] #res,body[data-mode="verbrauch"] #bar,body[data-mode="verbrauch"] #kd_snap,body[data-mode="verbrauch"] #kd_erf,body[data-mode="verbrauch"] #kd_copy,body[data-mode="verbrauch"] #kd_addobj,body[data-mode="verbrauch"] #kd_cmp{display:none!important}
@@ -415,9 +419,9 @@ body[data-mode="ausweis"] #kd .kd-rg,body[data-mode="ausweis"] #kd .geo-line,bod
 @media (prefers-reduced-motion:no-preference){.gauge b{transition:left .25s ease}}
 
 /* Bereichsfarben: Seitenhintergrund (--page) und Akzent (--acc) je Bereich */
-:root{--c-mfh:#B0463C;--bg-mfh:#F6DFDB;--c-fo:#2E8B86;--bg-fo:#D9EEEC;--c-check:#6A9A1E;--c-erf:#2F6FA8;--c-aw:#C07A10;--c-kd:#6F4FA0;--bg-check:#E3EFCB;--bg-erf:#D9E8F6;--bg-aw:#F8E6C6;--bg-kd:#E8E0F3}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-mfh:#E0897F;--bg-mfh:#2E1B19;--c-fo:#5FC2BB;--bg-fo:#16302E;--c-check:#8FC63A;--c-erf:#6FAEE6;--c-aw:#E3A24A;--c-kd:#B196DB;--bg-check:#1F2A16;--bg-erf:#16222E;--bg-aw:#2B2314;--bg-kd:#231E2E}}
-:root[data-theme="dark"]{--c-mfh:#E0897F;--bg-mfh:#2E1B19;--c-fo:#5FC2BB;--bg-fo:#16302E;--c-check:#8FC63A;--c-erf:#6FAEE6;--c-aw:#E3A24A;--c-kd:#B196DB;--bg-check:#1F2A16;--bg-erf:#16222E;--bg-aw:#2B2314;--bg-kd:#231E2E}
+:root{--c-kfw:#3F5662;--bg-kfw:#E2E8EB;--c-mfh:#B0463C;--bg-mfh:#F6DFDB;--c-fo:#2E8B86;--bg-fo:#D9EEEC;--c-check:#6A9A1E;--c-erf:#2F6FA8;--c-aw:#C07A10;--c-kd:#6F4FA0;--bg-check:#E3EFCB;--bg-erf:#D9E8F6;--bg-aw:#F8E6C6;--bg-kd:#E8E0F3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-kfw:#9FB4C0;--bg-kfw:#1C2428;--c-mfh:#E0897F;--bg-mfh:#2E1B19;--c-fo:#5FC2BB;--bg-fo:#16302E;--c-check:#8FC63A;--c-erf:#6FAEE6;--c-aw:#E3A24A;--c-kd:#B196DB;--bg-check:#1F2A16;--bg-erf:#16222E;--bg-aw:#2B2314;--bg-kd:#231E2E}}
+:root[data-theme="dark"]{--c-kfw:#9FB4C0;--bg-kfw:#1C2428;--c-mfh:#E0897F;--bg-mfh:#2E1B19;--c-fo:#5FC2BB;--bg-fo:#16302E;--c-check:#8FC63A;--c-erf:#6FAEE6;--c-aw:#E3A24A;--c-kd:#B196DB;--bg-check:#1F2A16;--bg-erf:#16222E;--bg-aw:#2B2314;--bg-kd:#231E2E}
 body{background:var(--page,var(--bg))}
 body[data-mode="check"]{--page:var(--bg-check);--acc:var(--c-check)}
 body[data-mode="folgen"]{--page:var(--bg-fo);--acc:var(--c-fo)}
@@ -426,9 +430,10 @@ body[data-mode="ausweis"]{--page:var(--bg-aw);--acc:var(--c-aw)}
 body[data-mode="mfh"]{--page:var(--bg-mfh);--acc:var(--c-mfh)}
 body[data-mode="kunden"]{--page:var(--bg-kd);--acc:var(--c-kd)}
 body[data-mode="isfp"]{--page:var(--bg-check);--acc:var(--c-check)}
+body[data-mode="kfw"]{--page:var(--bg-kfw);--acc:var(--c-kfw)}
 .top{border-bottom:8px solid var(--acc,var(--line))}
 .ctabs{background:var(--page,var(--bg))}
-#go_check{--hb:var(--bg-check);--ha:var(--c-check)}#go_erf{--hb:var(--bg-erf);--ha:var(--c-erf)}#go_aw{--hb:var(--bg-aw);--ha:var(--c-aw)}#go_kd{--hb:var(--bg-kd);--ha:var(--c-kd)}#go_mfh{--hb:var(--bg-mfh);--ha:var(--c-mfh)}
+#go_check{--hb:var(--bg-check);--ha:var(--c-check)}#go_erf{--hb:var(--bg-erf);--ha:var(--c-erf)}#go_aw{--hb:var(--bg-aw);--ha:var(--c-aw)}#go_kd{--hb:var(--bg-kd);--ha:var(--c-kd)}#go_mfh{--hb:var(--bg-mfh);--ha:var(--c-mfh)}#go_kfw{--hb:var(--bg-kfw);--ha:var(--c-kfw)}
 .hbtn{background:var(--hb,var(--surface));border-left:10px solid var(--ha,var(--line))}
 .hbtn:hover{background:var(--hb,var(--surface));border-color:var(--ink);border-left-color:var(--ha,var(--ink))}
 /* Kundenkarten */
@@ -931,6 +936,30 @@ body[data-mode="kunden"] .kg-ft .kg-add:hover{background:var(--btn-h)}
 #isfpbox .isfp-info{padding:.8rem 1rem;border-radius:10px;background:var(--surface);color:var(--ink);font-size:.9rem}
 #isfpbox .isfp-info ul{margin:.4rem 0 0;padding-left:1.1rem}
 #isfpbox .isfp-q ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem}
+/* ===== Bereich KfW 296: Fakten, Fragen und Hinweise für Neubau ===== */
+#kfwbox .isfp-s{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;background:var(--bg-kfw);border-radius:20px;padding:1.1rem 1.2rem 1.2rem}
+#kfwbox .awgrid label{display:flex;flex-direction:column;justify-content:flex-end}
+#kfwbox .awgrid input,#kfwbox .awgrid select,#kfwbox textarea{width:100%;background-color:var(--surface)}
+#kfwbox .isfp-s>h4{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 .2rem;font-size:1.1rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#kfwbox .isfp-n{font-size:.82rem;font-weight:700;color:var(--muted);white-space:nowrap}
+#kfwbox .isfp-c{display:flex;flex-direction:row;align-items:flex-start;gap:.75rem;min-height:2.75rem;padding:.65rem .8rem;background:var(--surface);border-radius:10px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+#kfwbox .isfp-c input{flex:none;width:1.4rem;height:1.4rem;min-height:0;margin:.05rem 0 0;padding:0;accent-color:var(--c-kfw);box-shadow:none}
+#kfwbox .isfp-c small{display:block;margin-top:.15rem;font-size:.83rem;font-weight:500;color:var(--muted)}
+#kfwbox .isfp-warn{padding:.7rem 1rem;border-radius:10px;background:rgba(201,138,0,.16);color:var(--ink);font-size:.9rem;font-weight:600}
+#kfwbox .isfp-warn[hidden]{display:none}
+#kfwbox .isfp-warn p,#kfwbox .isfp-info p{margin:.2rem 0}
+#kfwbox .isfp-info{padding:.8rem 1rem;border-radius:10px;background:var(--surface);color:var(--ink);font-size:.9rem}
+#kfwbox .isfp-info ul{margin:.4rem 0 0;padding-left:1.1rem}
+#kfwbox .isfp-q ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem}
+#kfwbox .kfw-f{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.93rem;color:var(--ink)}
+#kfwbox .kfw-f li{padding-left:.15rem}
+#kfwbox .kfw-t{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface);border-radius:10px;overflow:hidden}
+#kfwbox .kfw-t th,#kfwbox .kfw-t td{padding:.45rem .7rem;text-align:left;border-bottom:1px solid var(--line);color:var(--ink)}
+#kfwbox .kfw-t th{font-weight:800;background:var(--surface)}
+#kfwbox .kfw-t tr:last-child td{border-bottom:0}
+#kfwbox .kfw-no{padding:.8rem 1rem;border-radius:10px;background:var(--surface);color:var(--ink);font-size:.92rem;border-left:6px solid var(--c-kfw)}
+#kfwbox .kfw-no ul{margin:.4rem 0 0;padding-left:1.1rem}
+#kfwbox .kfw-q ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem}
 </style>
 </head><body>
 <header class="top"><div>
@@ -949,8 +978,9 @@ body[data-mode="kunden"] .kg-ft .kg-add:hover{background:var(--btn-h)}
   <button type="button" class="hbtn" id="go_aw"><strong>Ausweisart</strong><span>Verbrauchs- oder Bedarfsausweis? Prüfung nach Wohnungen, Bauantrag, Sanierungen und Verbrauchsdaten, mit Begründung.</span></button>
   <button type="button" class="hbtn" id="go_mfh"><strong>Mehrfamilienhaus: Gewerbe zu Wohnen</strong><span>Umnutzung von Gewerbe zu Wohnungen: Rahmen, entstehende Wohnungen mit Heizung und Warmwasser, Hülle, Strom, Aufstellung, Förderung, Absprachen.</span></button>
   <button type="button" class="hbtn" id="go_isfp"><strong>iSFP</strong><span>Geförderte Energieberatung konform abarbeiten: Antrag und Vertrag, Unterlagen, Gespräch, Datenaufnahme, Bericht, Übergabe und Förderfristen je Kunde.</span></button>
+  <button type="button" class="hbtn" id="go_kfw"><strong>KfW 296 (Neubau)</strong><span>Klimafreundlicher Neubau im Niedrigpreissegment: Fakten, Fragen an den Kunden, Raumregel, Ablauf und was du nicht zusagst, je Kunde gespeichert.</span></button>
   <button type="button" class="hbtn" id="go_kd"><strong>Kundenverwaltung</strong><span>Kunden anlegen, ändern und löschen, mit Suche, Löschschutz und Abgleich.</span></button>
-  <p class="hint home-note">Die Kunden sind in allen Bereichen dieselben. Jeder Kunde hat seine Eingaben für den Vor-Ort-Check, seine iSFP-Checkliste und seine Gebäudeerfassung.</p>
+  <p class="hint home-note">Die Kunden sind in allen Bereichen dieselben. Jeder Kunde hat seine Eingaben für den Vor-Ort-Check, seine iSFP-Checkliste, seine KfW-296-Notizen und seine Gebäudeerfassung.</p>
 </section>
 
 <main class="wrap">
@@ -1654,6 +1684,7 @@ body[data-mode="kunden"] .kg-ft .kg-add:hover{background:var(--btn-h)}
 <section class="isfp-s"><h4><span>9 · Fristen und Abschluss</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="isfp_bescheid">Zuwendungsbescheid vom<input id="isfp_bescheid" type="date"></label><label for="isfp_bwz">Ende Bewilligungszeitraum laut Bescheid<input id="isfp_bwz" type="date"></label><label for="isfp_vnfrist">Frist Verwendungsnachweis laut Bescheid oder Verlängerung<input id="isfp_vnfrist" type="date"></label><label for="isfp_vn">Verwendungsnachweis eingereicht am<input id="isfp_vn" type="date"></label></div><div id="isfp_fristen" class="isfp-info" role="status"></div><label class="isfp-c"><input type="checkbox" id="isfp_c_f_rechnung"><span>Rechnung und Zahlungsnachweis in der Akte</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_f_erkl"><span>Erklärung nach Durchführung unterschrieben (nur du als Beratungsunternehmen)</span></label><label class="isfp-c"><input type="checkbox" id="isfp_c_f_akte"><span>Förderunterlagen abgelegt<small>Mindestens 5 Jahre aufbewahren, Auskünfte bis zu 10 Jahre.</small></span></label></section>
 <details class="isfp-q"><summary>Stand und Quellen</summary><p class="hint">Stand 30.11.2026. Arbeitshilfe, kein Ersatz für Handbuch, Richtlinie und deinen Bescheid. Die EBW-Richtlinie ist bis 31.12.2026 befristet.</p><ul><li><a href="https://www.gebaeudeforum.de/realisieren/isfp/handbuch/" target="_blank" rel="noopener">iSFP-Handbuch, Gebäudeforum</a></li><li><a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html" target="_blank" rel="noopener">BAFA, Energieberatung für Wohngebäude</a></li><li><a href="https://bundesanzeiger.de/pub/publication/Kq8fMEOrmswuiTF1pDc/content/Kq8fMEOrmswuiTF1pDc/BAnz%20AT%2021.06.2023%20B1.pdf?inline=" target="_blank" rel="noopener">EBW-Richtlinie vom 31.05.2023</a></li><li><a href="https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_merkblatt_allgemein_antragstellung_neu.pdf?__blob=publicationFile" target="_blank" rel="noopener">BAFA, Merkblatt Antragstellung BEG (iSFP-Bonus)</a></li></ul></details>
   </fieldset>
+  <fieldset id="kfwbox"><legend>KfW 296: Neubau im Niedrigpreissegment</legend><p class="hint">Fakten, Fragen und Hinweise für das Erstgespräch zum Neubau (Einfamilienhaus, eine Wohneinheit). Die Angaben werden beim Kunden gespeichert.</p><div id="kfw_status" class="awres offen" role="status"></div><section class="isfp-s kfw-info"><h4><span>1 · Das Programm in Kürze</span></h4><ul class="kfw-f"><li><b>Was:</b> zinsgünstiger Kredit, kein Zuschuss. Bis 100.000 € je Wohneinheit, für den Neubau eines klimafreundlichen Wohngebäudes im Niedrigpreissegment.</li><li><b>Konditionen:</b> Laufzeit 4 bis 35 Jahre, Zinsbindung 10 Jahre, 1 bis 5 tilgungsfreie Jahre. Es gilt der Zins am Zusagetag oder der günstigere bei Antragseingang.</li><li><b>Zins (Stand Nov 2026):</b> etwa 0,01 % bis 10 Jahre, 1,38 % bis 25 Jahre, 1,61 % bis 35 Jahre. Vor dem Termin aktuell auf kfw.de prüfen.</li><li><b>Abruf:</b> 12 Monate ab Zusage. Ab dem 13. Monat 0,15 % Bereitstellungsprovision je Monat. Vorzeitig zurückzahlen geht nur komplett.</li><li><b>Förderfähig:</b> Baukosten ohne Grundstück. Eigenleistung nur mit den Materialkosten.</li><li><b>Kein Rechtsanspruch:</b> Der Fördertopf ist begrenzt. Für 2027 ist die Fortsetzung noch offen.</li></ul></section><section class="isfp-s kfw-info"><h4><span>2 · Anforderungen an das Haus</span></h4><ul class="kfw-f"><li><b>Effizienzhaus 55:</b> Primärenergiebedarf höchstens 55 % und Transmissionswärmeverlust höchstens 70 % des Referenzgebäudes.</li><li><b>Treibhausgase:</b> höchstens 24 kg CO₂-Äquivalent je m² Nutzfläche und Jahr über 50 Jahre (Ökobilanz nach QNG-Regeln).</li><li><b>Lebenszykluskosten:</b> unter dem projektbezogenen Grenzwert. Berechnung mit dem KfW-Tool unter kfw.de/eee.</li><li><b>Heizung:</b> keine fossilen Energieträger, keine feste Biomasse. Ob ein zusätzlicher Kaminofen schadet, vorher mit der KfW klären.</li><li><b>Wohnflächenoptimierung:</b> Die Wohnfläche ist über die Zahl der Aufenthaltsräume begrenzt (Tabelle unten).</li><li><b>Wärmepumpe ab 01.01.2027:</b> natürliches Kältemittel, SG-Ready und Smart-Meter-Gateway.</li></ul><table class="kfw-t"><thead><tr><th scope="col">Aufenthaltsräume</th><th scope="col">Wohnfläche höchstens</th></tr></thead><tbody><tr><td>1</td><td>40 m²</td></tr><tr><td>2</td><td>55 m²</td></tr><tr><td>3</td><td>70 m²</td></tr><tr><td>4</td><td>85 m²</td></tr><tr><td>jeder weitere</td><td>plus 15 m²</td></tr></tbody></table><p class="hint">Ein Aufenthaltsraum hat mindestens 10 m². Die Wohnküche zählt mit, das Bad nicht. Beispiel: 145 m² brauchen mindestens 8 Aufenthaltsräume.</p></section><section class="isfp-s"><h4><span>3 · Fragen an den Kunden</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="kfw_wf">Geplante Wohnfläche in m²<input id="kfw_wf" type="text" inputmode="decimal" placeholder="z. B. 145"></label><label for="kfw_raeume">Geplante Aufenthaltsräume<input id="kfw_raeume" type="text" inputmode="numeric" placeholder="Wohnküche mitzählen, Bad nicht"></label><label for="kfw_we">Wohneinheiten<select id="kfw_we"><option value="">–</option><option>1</option><option>mehr als 1</option></select></label><label for="kfw_heiz">Geplante Heizung<select id="kfw_heiz"><option value="">–</option><option>Wärmepumpe</option><option>Fernwärme oder Wärmenetz</option><option>Pellets, Holz oder Hackschnitzel</option><option>Gas oder Öl</option><option>noch offen</option></select></label><label for="kfw_ofen">Zusätzlicher Ofen<select id="kfw_ofen"><option value="">–</option><option>nein</option><option>Kaminofen</option><option>Komfortofen</option><option>noch offen</option></select></label><label for="kfw_eigen">Eigenleistung<select id="kfw_eigen"><option value="">–</option><option>keine</option><option>ja, teilweise</option><option>ja, größerer Anteil</option></select></label></div><div id="kfw_w3" class="isfp-warn" role="alert" hidden></div><label class="isfp-c"><input type="checkbox" id="kfw_c_f_haus"><span>Bauweise und Hersteller geklärt<small>Blockbohlenhaus: Wandaufbau, Bohlenstärke und Dämmung mit dem Hersteller besprechen. Ob EH55 mit reiner Bohlenwand erreichbar ist, rechnet erst der Nachweis.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_f_grund"><span>Grundstück vorhanden oder gesichert<small>Das Grundstück ist nicht förderfähig.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_f_nutz"><span>Wohnnutzung für mindestens 10 Jahre geplant<small>Selbstnutzung ist nicht Pflicht, Vermieten geht auch.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_f_bank"><span>Finanzierungspartner (Hausbank) angesprochen<small>Der Antrag läuft über die Bank, nicht direkt bei der KfW.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_f_budget"><span>Baukosten und Eigenkapital grob besprochen<small>Der Kredit deckt bis 100.000 €. Der Rest muss anders finanziert werden.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_f_komb"><span>Weitere Förderung für dieselbe Wohneinheit abgefragt<small>KfW 297, 298 und 300 gehen nicht dazu. BEG ist für den Neubau kein Thema.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_f_pv"><span>Photovoltaik, Speicher und Wärmepumpe angesprochen<small>Wärmepumpe mit natürlichem Kältemittel. Doppelförderung bei PV mit EEG-Vergütung vorher klären.</small></span></label><label for="kfw_notiz">Notizen aus dem Gespräch<textarea id="kfw_notiz" rows="4" placeholder=""></textarea></label></section><section class="isfp-s"><h4><span>4 · Reihenfolge und Fristen</span><span class="isfp-n"></span></h4><div class="awgrid"><label for="kfw_antrag">Antrag bei der KfW eingegangen am<input id="kfw_antrag" type="date"></label><label for="kfw_vertrag">Liefer- oder Leistungsvertrag unterschrieben am<input id="kfw_vertrag" type="date"></label><label for="kfw_bed">Vertrag nur mit aufschiebender Bedingung (Förderzusage)<select id="kfw_bed"><option value="">–</option><option>ja</option><option>nein</option></select></label></div><div id="kfw_w4" class="isfp-warn" role="alert" hidden></div><label class="isfp-c"><input type="checkbox" id="kfw_c_a_vor"><span>Erklärt: Antrag vor Vorhabenbeginn<small>Vorhabenbeginn ist der Liefer- oder Leistungsvertrag. Planung darf vorher laufen. Eine Bedingung nachträglich einzubauen heilt nichts.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_a_bza"><span>Erklärt: Ohne Bestätigung zum Antrag (BzA) vom Experten kein Antrag<small>Die BzA wird im Portal erzeugt, bevor der Kunde mit der Bank den Antrag stellt.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_a_bnd"><span>Erklärt: Bestätigung nach Durchführung (BnD) folgt nach dem Bau<small>Nachweis spätestens 36 Monate nach der Vollauszahlung.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_a_akte"><span>Erklärt: Unterlagen 10 Jahre aufbewahren</span></label></section><section class="isfp-s"><h4><span>5 · Deine Rolle als Experte</span><span class="isfp-n"></span></h4><label class="isfp-c"><input type="checkbox" id="kfw_c_e_dena"><span>Eintrag in der dena-Expertenliste geprüft<small>Bauen mit BEG Wohngebäude und Zusatzqualifikation Lebenszyklusanalyse (LCA). Stand der Eintragung vorher prüfen.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_e_unabh"><span>Unabhängigkeit geklärt<small>Du darfst weder an der Bauausführung noch an Lieferungen für dieses Vorhaben beteiligt sein.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_e_auftrag"><span>Gesonderter Auftrag und gesonderte Rechnung für die Expertenleistung</span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_e_haftung"><span>Haftung und Berufshaftpflicht für den Nachweis geklärt<small>Ökobilanz und Lebenszykluskosten sind rechenintensiv. Fehler können den Kredit gefährden.</small></span></label><label class="isfp-c"><input type="checkbox" id="kfw_c_e_leist"><span>Leistungsumfang schriftlich: EH55-Nachweis, Ökobilanz (GWP), Lebenszykluskosten, BzA, BnD</span></label></section><section class="isfp-s"><h4><span>6 · Das sagst du nicht zu</span></h4><div class="kfw-no"><strong>Offene Punkte, die du dem Kunden ehrlich so sagst</strong><ul><li>Dass die Förderung kommt: Es gibt keinen Rechtsanspruch, der Topf kann leer sein.</li><li>Dass das Haus die Grenzwerte schafft: Erst die Berechnung zeigt, ob EH55, GWP und Lebenszykluskosten passen.</li><li>Dass ein Kaminofen oder Komfortofen unproblematisch ist: vorher bei der KfW anfragen (0800 539 9002).</li><li>Dass der Zins bleibt, wie er heute ist: Maßgeblich ist der Zins am Zusagetag oder bei Antragseingang.</li><li>Dass es 2027 so weitergeht: Die Fortsetzung des Programms ist offen.</li></ul></div><label class="isfp-c"><input type="checkbox" id="kfw_c_n_ok"><span>Diese Punkte offen angesprochen</span></label></section><details class="kfw-q"><summary>Stand und Quellen</summary><p class="hint">Stand 08.12.2026. Arbeitshilfe, kein Ersatz für Merkblatt, Technische Mindestanforderungen und die Auskunft der KfW. Zinssätze ändern sich, vor dem Termin auf kfw.de prüfen.</p><ul><li><a href="https://www.kfw.de/296" target="_blank" rel="noopener">KfW 296, Klimafreundlicher Neubau im Niedrigpreissegment</a></li><li><a href="https://www.kfw.de/eee" target="_blank" rel="noopener">KfW, Berechnungstool Lebenszykluskosten</a></li><li><a href="https://www.kfw.de/konditionen" target="_blank" rel="noopener">KfW, aktuelle Konditionen</a></li></ul></details></fieldset>
   <div class="ctab-nav" id="ctab_nav"><button type="button" id="ctab_prev" class="ghost">Zurück</button><button type="button" id="ctab_next">Weiter</button></div>
 </form>
 
@@ -4594,7 +4625,7 @@ function initKunden(backendP){
   function erfInfo(){erfWerteUpd();var el=$('kd_erfs');if(!el||!window.ERF) return;var n=ERF.openCount();el.textContent=(n==null)?'':(n>0?'Gebäudeerfassung: '+n+' Angaben fehlen noch.':'Gebäudeerfassung: alle Pflichtangaben vorhanden.')}
   function erfSet(d){if(!window.ERF) return;if(d) ERF.setData(d);else ERF.reset();erfInfo()}
   function fields(){
-    var out=[],els=document.querySelectorAll('form input,form select,form textarea[id^="mfh_"],form textarea[id^="vb"],form textarea[id^="isfp_"]');
+    var out=[],els=document.querySelectorAll('form input,form select,form textarea[id^="mfh_"],form textarea[id^="vb"],form textarea[id^="isfp_"],form textarea[id^="kfw_"]');
     for(var i=0;i<els.length;i++){var e=els[i];if(e.id&&e.id.indexOf('kd_')!==0&&e.id.indexOf('ph_')!==0&&e.type!=='file') out.push(e)}
     return out;
   }
@@ -4615,7 +4646,7 @@ function initKunden(backendP){
     });
     pendSync(true);syncDm();syncDmD();syncKD();syncSolar();
     syncWw();render();awDrawSan();awRender();if(typeof mfhDraw==='function') mfhDraw();
-    isfpRender();
+    isfpRender();kfwRender();
     vbRender(); // Verbrauchsausweis: Prüfstand auch nach Laden oder Zurücksetzen aktualisieren
   }
   function fmtDate(iso){try{return new Date(iso).toLocaleDateString('de-DE')}catch(e){return ''}}
@@ -5074,7 +5105,7 @@ function initKunden(backendP){
     var T=$('cmp_diff'),sel=cmpSel.filter(function(id){return docs[id]&&docs[id].form});
     if(sel.length<2){T.innerHTML='';return}
     var forms=sel.map(function(id){return Object.assign({},DEF0,docs[id].form)});
-    var keys=Object.keys(DEF0).filter(function(k){return !/^(touched|geo|dform_h)$|^(kd_|aw_|ph_|isfp_)/.test(k)&&$(k)});
+    var keys=Object.keys(DEF0).filter(function(k){return !/^(touched|geo|dform_h)$|^(kd_|aw_|ph_|isfp_|kfw_)/.test(k)&&$(k)});
     var lab={},cnt={};keys.forEach(function(k){lab[k]=cmpLab(k);cnt[lab[k]]=(cnt[lab[k]]||0)+1});
     var rows=keys.filter(function(k){var a=forms[0][k];return forms.some(function(f){return String(f[k]==null?'':f[k])!==String(a==null?'':a)})});
     var h='<thead><tr><th scope="col">Eingabe</th>';
@@ -5556,7 +5587,7 @@ function rcls(k,eA){
 function collectInputs(){
   var out=[],fs=document.querySelectorAll('form fieldset');
   for(var i=0;i<fs.length;i++){
-    var f=fs[i];if(f.id==='kd'||f.id==='awbox'||f.id==='isfpbox') continue; // iSFP-Checkliste gehört nicht in den Bericht
+    var f=fs[i];if(f.id==='kd'||f.id==='awbox'||f.id==='isfpbox'||f.id==='kfwbox') continue; // iSFP- und KfW-Checklisten gehören nicht in den Bericht
     var lg=f.querySelector('legend'),rows=[],ls=f.querySelectorAll('label'),curBt=null,fh=lg?lg.textContent:'';
     for(var j=0;j<ls.length;j++){
       var l=ls[j],c=l.querySelector('select,input');if(!c||l.closest('[hidden]')) continue;
@@ -5921,7 +5952,7 @@ function msCapture(){
 }
 // Startseite: zwei Bereiche auf denselben Kundendaten. Der Bereich steht im Hash, damit ein Neuladen (iPad räumt Hintergrund-Apps ab) im Bereich bleibt.
 var erfLauncher=null;
-var MODES={isfp:['iSFP','Geförderte Energieberatung beim Kunden: Antrag, Datenaufnahme, Bericht, Übergabe und Fristen. Die Angaben werden beim Kunden gespeichert.'],verbrauch:['Verbrauchsausweis','Verbrauchsdaten aus drei Abrechnungszeiträumen für den Verbrauchsausweis. Die Angaben werden beim Kunden gespeichert.'],kunden:['Kundenverwaltung','Kunden anlegen, ändern und löschen. In den anderen Bereichen stehen dieselben Kunden zur Auswahl.'],ausweis:['Ausweisart','Verbrauchs- oder Bedarfsausweis? Prüfung für Wohngebäude im Bestand, mit Begründung.'],home:['Energieberatung Lange','Bereich wählen.'],check:['Vor-Ort-Check: Istzustand','Gebäude, Hülle, Fenster, Lüftung, Heizung und Verbrauch beim Kunden erfassen. Heizlast, Heizwärme und Energieklasse ändern sich beim Tippen.'],folgen:['Sanierung und ihre Folgen','Aufbauend auf dem Istzustand des Kunden: Heizkosten gegen Strom, Wärmepumpe, Varianten und Förderung.'],erfassung:['Gebäudeerfassung','Kunde wählen oder anlegen, dann das Gebäude aufnehmen.'],mfh:['Mehrfamilienhaus: Gewerbe zu Wohnen','Erstgespräch bei Umnutzung von Gewerbe zu Wohnungen: Heizung und Warmwasser für die entstehenden Wohnungen. Die Angaben hängen am Kunden.']};
+var MODES={kfw:['KfW 296 (Neubau)','Klimafreundlicher Neubau im Niedrigpreissegment: Fakten, Fragen an den Kunden, Ablauf und Hinweise. Die Angaben werden beim Kunden gespeichert.'],isfp:['iSFP','Geförderte Energieberatung beim Kunden: Antrag, Datenaufnahme, Bericht, Übergabe und Fristen. Die Angaben werden beim Kunden gespeichert.'],verbrauch:['Verbrauchsausweis','Verbrauchsdaten aus drei Abrechnungszeiträumen für den Verbrauchsausweis. Die Angaben werden beim Kunden gespeichert.'],kunden:['Kundenverwaltung','Kunden anlegen, ändern und löschen. In den anderen Bereichen stehen dieselben Kunden zur Auswahl.'],ausweis:['Ausweisart','Verbrauchs- oder Bedarfsausweis? Prüfung für Wohngebäude im Bestand, mit Begründung.'],home:['Energieberatung Lange','Bereich wählen.'],check:['Vor-Ort-Check: Istzustand','Gebäude, Hülle, Fenster, Lüftung, Heizung und Verbrauch beim Kunden erfassen. Heizlast, Heizwärme und Energieklasse ändern sich beim Tippen.'],folgen:['Sanierung und ihre Folgen','Aufbauend auf dem Istzustand des Kunden: Heizkosten gegen Strom, Wärmepumpe, Varianten und Förderung.'],erfassung:['Gebäudeerfassung','Kunde wählen oder anlegen, dann das Gebäude aufnehmen.'],mfh:['Mehrfamilienhaus: Gewerbe zu Wohnen','Erstgespräch bei Umnutzung von Gewerbe zu Wohnungen: Heizung und Warmwasser für die entstehenden Wohnungen. Die Angaben hängen am Kunden.']};
 function setKview(edit){var k=document.getElementById('kd');if(k) k.classList.toggle('kd-edit',!!edit);try{window.scrollTo(0,0)}catch(e){}}
 window.setKview=setKview;
 function mfhPhotoMove(on){
@@ -5933,7 +5964,7 @@ function setMode(m,noScroll){
   if(!MODES[m]) m='home';
   document.body.setAttribute('data-mode',m);
   mfhPhotoMove(m==='mfh');
-  vbPhotoMove(m==='verbrauch');if(m==='verbrauch') vbRender();if(m==='isfp') isfpRender();
+  vbPhotoMove(m==='verbrauch');if(m==='verbrauch') vbRender();if(m==='isfp') isfpRender();if(m==='kfw') kfwRender();
   if(m==='check'||m==='folgen'||m==='mfh'){buildTabs();if(cTab!=='all'&&!TABS.some(function(t){return t[0]===cTab})) cTab='kunde';setTab(cTab,true);if(m!=='mfh'){try{render()}catch(e){}}}
   if(m==='kunden'){['kd_ov','kd_ar','kd_tr'].forEach(function(id){var d0=$(id);if(d0) d0.open=true});setKview(false)}
   $('hdr_t').textContent=MODES[m][0];$('hdr_p').textContent=MODES[m][1];
@@ -6331,9 +6362,50 @@ function isfpRender(){
   st.innerHTML='<b>'+(offen?offen+' von '+total+' Punkten offen':'Alle '+total+' Punkte abgehakt')+'</b>'+(hin?'<p>Bitte prüfen: Hinweise bei '+[w.length?'1 · Vor dem Auftrag':'',f.late?'9 · Fristen':''].filter(Boolean).join(' und ')+'.</p>':'');
 }
 function initIsfp(){var b=$('isfpbox');if(!b) return;b.addEventListener('input',isfpRender);b.addEventListener('change',isfpRender);isfpRender()}
+// KfW 296 (eigener Bereich): Raumregel, Reihenfolge Antrag und Vertrag, Fortschritt. Die Felder (kfw_*) hängen wie alle Formularfelder am Kunden.
+function kfwNum(v){var s=String(v==null?'':v).trim().replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');return parseFloat(s.replace(',','.'))||0}
+// Höchste Wohnfläche je Zahl der Aufenthaltsräume: 1 = 40, 2 = 55, 3 = 70, 4 = 85, dann je Raum plus 15 m²
+function kfwMaxWf(n){return n<1?0:(n<=4?25+15*n:85+15*(n-4))}
+function kfwMinRaeume(wf){if(wf<=0) return 0;var n=1;while(kfwMaxWf(n)<wf&&n<60) n++;return n}
+function kfwCheck(v){
+  var w3=[],w4=[],wf=kfwNum(v.wf),r=Math.floor(kfwNum(v.raeume));
+  if(wf>0&&r>0){
+    var need=kfwMinRaeume(wf);
+    if(r<need) w3.push('Bei '+String(wf).replace('.',',')+' m² Wohnfläche sind mindestens '+need+' Aufenthaltsräume nötig. Mit '+r+' Räumen sind höchstens '+kfwMaxWf(r)+' m² möglich.');
+    if(r*10>wf) w3.push('Aufenthaltsräume haben mindestens 10 m². '+r+' Räume brauchen zusammen mindestens '+(r*10)+' m², die Wohnfläche ist kleiner.');
+  }else if(wf>0&&!r){w3.push('Zahl der Aufenthaltsräume eintragen, dann prüft die App die Wohnflächenregel. Mindestens nötig bei '+String(wf).replace('.',',')+' m²: '+kfwMinRaeume(wf)+'.')}
+  if(v.we==='mehr als 1') w3.push('Die App ist für ein Einfamilienhaus mit einer Wohneinheit gedacht. Bei mehreren Wohneinheiten gilt die Förderhöhe und Raumregel je Einheit.');
+  if(v.heiz==='Pellets, Holz oder Hackschnitzel'||v.heiz==='Gas oder Öl') w3.push('Diese Heizung ist im Programm nicht zulässig (keine fossilen Energieträger, keine feste Biomasse).');
+  if(v.ofen==='Kaminofen'||v.ofen==='Komfortofen'||v.ofen==='noch offen') w3.push('Zusätzlicher Ofen: Zulässigkeit vor dem Antrag mit der KfW klären, die Regeln für feste Biomasse sind hier nicht eindeutig.');
+  if(v.eigen&&v.eigen!=='keine') w3.push('Eigenleistung zählt nur mit den Materialkosten, nicht mit der eigenen Arbeitszeit.');
+  var ant=v.antrag,ver=v.vertrag;
+  if(ver&&v.bed!=='ja'){
+    if(!ant) w4.push('Vertrag ohne eingetragenen Antrag: Der Vertrag ist Vorhabenbeginn. Ohne Förderbedingung muss der Antrag vorher bei der KfW eingegangen sein.');
+    else if(ver<=ant) w4.push('Vertrag vor oder am Tag des Antrags und ohne Förderbedingung: Das gilt als Vorhabenbeginn. Förderfähigkeit prüfen.');
+  }
+  if(ver&&v.bed==='ja'&&!ant) w4.push('Vertrag nur mit aufschiebender Bedingung: Das schützt nur, wenn die Bedingung von Anfang an im Vertrag steht und der Antrag noch kommt.');
+  return {w3:w3,w4:w4};
+}
+function kfwRender(){
+  var box=$('kfwbox');if(!box) return;
+  var v={};['wf','raeume','we','heiz','ofen','eigen','antrag','vertrag','bed'].forEach(function(k){v[k]=$('kfw_'+k).value});
+  var total=0,done=0;
+  Array.prototype.forEach.call(box.querySelectorAll('.isfp-s'),function(s){
+    var cs=s.querySelectorAll('input[type="checkbox"]');if(!cs.length) return;
+    var d=Array.prototype.filter.call(cs,function(x){return x.checked}).length;total+=cs.length;done+=d;
+    var n=s.querySelector('.isfp-n');if(n) n.textContent=d+' von '+cs.length;
+  });
+  var p=function(a){return a.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')};
+  var c=kfwCheck(v),a3=$('kfw_w3'),a4=$('kfw_w4');
+  a3.hidden=!c.w3.length;a3.innerHTML=p(c.w3);a4.hidden=!c.w4.length;a4.innerHTML=p(c.w4);
+  var st=$('kfw_status'),hin=(c.w3.length?1:0)+(c.w4.length?1:0),offen=total-done;
+  st.className='awres '+(hin?'bed':(offen?'offen':'wahl'));
+  st.innerHTML='<b>'+(offen?offen+' von '+total+' Punkten offen':'Alle '+total+' Punkte abgehakt')+'</b>'+(hin?'<p>Bitte prüfen: Hinweise bei '+[c.w3.length?'3 · Fragen an den Kunden':'',c.w4.length?'4 · Reihenfolge und Fristen':''].filter(Boolean).join(' und ')+'.</p>':'');
+}
+function initKfw(){var b=$('kfwbox');if(!b) return;b.addEventListener('input',kfwRender);b.addEventListener('change',kfwRender);kfwRender()}
 function initHome(){
   var h=(location.hash||'').replace('#','');
-  setMode(h==='check'||h==='folgen'||h==='erfassung'||h==='ausweis'||h==='mfh'||h==='kunden'||h==='verbrauch'||h==='isfp'?h:'home',true);
+  setMode(h==='check'||h==='folgen'||h==='erfassung'||h==='ausweis'||h==='mfh'||h==='kunden'||h==='verbrauch'||h==='isfp'||h==='kfw'?h:'home',true);
   $('go_check').addEventListener('click',function(){setMode('check')});
   $('go_folgen').addEventListener('click',function(){setMode('folgen')});
   $('hkx_edit').addEventListener('click',function(){setMode('check');setTab('heizung')});
@@ -6348,8 +6420,9 @@ function initHome(){
   vbSetTab(vbTab,true);
   $('go_mfh').addEventListener('click',function(){setMode('mfh')});
   $('go_isfp').addEventListener('click',function(){setMode('isfp')});
+  $('go_kfw').addEventListener('click',function(){setMode('kfw')});
   $('go_kd').addEventListener('click',function(){setMode('kunden')});
-  initAw();initMfh();initIsfp();
+  initAw();initMfh();initIsfp();initKfw();
   $('hdr_home').addEventListener('click',function(){setMode('home')});
 }
 function init(){
